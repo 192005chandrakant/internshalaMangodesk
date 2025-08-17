@@ -1,0 +1,160 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Global transitions */
+.transition-colors {
+  transition-property: color, background-color, border-color, text-decoration-color, fill, stroke;
+  transition-duration: 200ms;
+  transition-timing-function: cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+/* Theme transition for all elements */
+* {
+  transition: background-color 0.3s ease, border-color 0.3s ease, box-shadow 0.3s ease;
+}
+
+/* Modern focus states */
+:focus-visible {
+  outline: none;
+  box-shadow: 0 0 0 2px #6366f1, 0 0 0 4px rgba(255, 255, 255, 0.8);
+}
+
+.dark :focus-visible {
+  box-shadow: 0 0 0 2px #818cf8, 0 0 0 4px rgba(0, 0, 0, 0.5);
+}
+
+.dark button:hover, .dark .btn:hover {
+  opacity: 0.8;
+}
+
+.dark button:active, .dark .btn:active {
+  opacity: 0.9;
+}
+
+/* Custom scrollbar for dark mode */
+html.dark ::-webkit-scrollbar {
+  width: 12px;
+}
+
+html.dark ::-webkit-scrollbar-track {
+  background: #1f2937;
+}
+
+html.dark ::-webkit-scrollbar-thumb {
+  background: #4b5563;
+  border-radius: 6px;
+}
+
+html.dark ::-webkit-scrollbar-thumb:hover {
+  background: #6b7280;
+}
+
+/* Default scrollbar */
+::-webkit-scrollbar {
+  width: 12px;
+}
+
+::-webkit-scrollbar-track {
+  background: #f1f1f1;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #c1c1c1;
+  border-radius: 6px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #a1a1a1;
+}
+
+/* Set full height for html and body */
+html, body, #root {
+  height: 100%;
+  margin: 0;
+}
+
+/* Apply base styles and prevent flash of wrong theme */
+html.dark {
+  background-color: #111827;
+  color-scheme: dark;
+}
+
+html {
+  color-scheme: light;
+}
+
+/* Print styles */
+@media print {
+  html, body {
+    background-color: white !important;
+    color: black !important;
+    -webkit-print-color-adjust: exact !important;
+    print-color-adjust: exact !important;
+  }
+  
+  .print-mode * {
+    color: black !important;
+    background-color: white !important;
+    border-color: #e5e7eb !important;
+    box-shadow: none !important;
+    text-shadow: none !important;
+  }
+  
+  .print-mode h1, 
+  .print-mode h2, 
+  .print-mode h3, 
+  .print-mode h4, 
+  .print-mode strong, 
+  .print-mode .font-semibold, 
+  .print-mode .font-bold {
+    color: #1f2937 !important;
+  }
+  
+  .print-mode p, 
+  .print-mode li, 
+  .print-mode span {
+    color: #4b5563 !important;
+  }
+  
+  /* Make gradient text visible in print */
+  .print-mode .bg-clip-text,
+  .print-mode .text-transparent,
+  .print-mode .print-visible-text {
+    background-clip: initial !important;
+    -webkit-background-clip: initial !important;
+    -webkit-text-fill-color: #1f2937 !important;
+    color: #1f2937 !important;
+    background-image: none !important;
+  }
+  
+  /* Remove gradients in print */
+  .print-mode .bg-gradient-to-r,
+  .print-mode .print-no-gradient {
+    background-image: none !important;
+    background-color: white !important;
+  }
+  
+  /* Ensure page breaks don't occur in the middle of important sections */
+  .print-mode h1, .print-mode h2, .print-mode h3 {
+    break-after: avoid-page;
+  }
+  
+  .print-mode .space-y-2, .print-mode .my-3 {
+    break-inside: avoid;
+  }
+  
+  /* Hide non-printable elements */
+  .print-mode button,
+  .print-mode .sticky {
+    display: none !important;
+  }
+  
+  /* Ensure that the content fits on pages nicely */
+  .print-mode {
+    width: 100% !important;
+    max-width: 100% !important;
+    padding: 0 !important;
+    margin: 0 !important;
+  }
+}

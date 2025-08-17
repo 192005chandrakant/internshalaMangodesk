@@ -1,0 +1,192 @@
+/* Custom utility classes beyond Tailwind defaults */
+
+/* Gradient text for headings and emphasis */
+.text-gradient-primary {
+  background: linear-gradient(90deg, #6366f1, #4f46e5);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.dark .text-gradient-primary {
+  background: linear-gradient(90deg, #818cf8, #6366f1);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+/* Card utilities */
+.card-glass {
+  background: rgba(255, 255, 255, 0.7);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  border: 1px solid rgba(255, 255, 255, 0.3);
+}
+
+.dark .card-glass {
+  background: rgba(30, 41, 59, 0.7);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  border: 1px solid rgba(30, 41, 59, 0.5);
+}
+
+/* Enhanced button utilities */
+.btn-glow:hover {
+  box-shadow: 0 0 15px rgba(99, 102, 241, 0.5);
+}
+
+.dark .btn-glow:hover {
+  box-shadow: 0 0 15px rgba(129, 140, 248, 0.5);
+}
+
+/* Custom scrollbar styles */
+.custom-scrollbar::-webkit-scrollbar {
+  width: 8px;
+}
+
+.custom-scrollbar::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.custom-scrollbar::-webkit-scrollbar-thumb {
+  background: rgba(203, 213, 225, 0.5);
+  border-radius: 4px;
+}
+
+.custom-scrollbar::-webkit-scrollbar-thumb:hover {
+  background: rgba(203, 213, 225, 0.8);
+}
+
+.dark .custom-scrollbar::-webkit-scrollbar-thumb {
+  background: rgba(71, 85, 105, 0.5);
+}
+
+.dark .custom-scrollbar::-webkit-scrollbar-thumb:hover {
+  background: rgba(71, 85, 105, 0.8);
+}
+
+/* Custom input focus styles */
+.focus-ring:focus {
+  outline: none;
+  box-shadow: 0 0 0 3px rgba(99, 102, 241, 0.4);
+}
+
+.dark .focus-ring:focus {
+  box-shadow: 0 0 0 3px rgba(129, 140, 248, 0.4);
+}
+
+/* Improved typography line clamp */
+.line-clamp-1, .line-clamp-2, .line-clamp-3 {
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+.line-clamp-1 {
+  -webkit-line-clamp: 1;
+  line-clamp: 1;
+}
+
+.line-clamp-2 {
+  -webkit-line-clamp: 2;
+  line-clamp: 2;
+}
+
+.line-clamp-3 {
+  -webkit-line-clamp: 3;
+  line-clamp: 3;
+}
+
+/* Custom prose styling without the typography plugin */
+.custom-prose {
+  max-width: 65ch;
+  color: #374151;
+  line-height: 1.75;
+}
+
+.dark .custom-prose {
+  color: #d1d5db;
+}
+
+.custom-prose h1, .custom-prose h2, .custom-prose h3, .custom-prose h4 {
+  color: #111827;
+  font-weight: 600;
+  line-height: 1.25;
+  margin-top: 2em;
+  margin-bottom: 0.75em;
+}
+
+.dark .custom-prose h1, 
+.dark .custom-prose h2, 
+.dark .custom-prose h3, 
+.dark .custom-prose h4 {
+  color: #f3f4f6;
+}
+
+.custom-prose h1 {
+  font-size: 2.25em;
+  margin-top: 0;
+}
+
+.custom-prose h2 {
+  font-size: 1.5em;
+}
+
+.custom-prose h3 {
+  font-size: 1.25em;
+}
+
+.custom-prose p {
+  margin-top: 1.25em;
+  margin-bottom: 1.25em;
+}
+
+.custom-prose ul {
+  margin-top: 1.25em;
+  margin-bottom: 1.25em;
+  padding-left: 1.625em;
+}
+
+.custom-prose li {
+  margin-top: 0.5em;
+  margin-bottom: 0.5em;
+}
+
+.custom-prose ul > li {
+  position: relative;
+  padding-left: 1.75em;
+}
+
+.custom-prose ul > li::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 0.75em;
+  height: 0.375em;
+  width: 0.375em;
+  border-radius: 50%;
+  background-color: #d1d5db;
+}
+
+.dark .custom-prose ul > li::before {
+  background-color: #6b7280;
+}
+
+.custom-prose a {
+  color: #4f46e5;
+  text-decoration: underline;
+  font-weight: 500;
+}
+
+.dark .custom-prose a {
+  color: #818cf8;
+}
+
+.custom-prose strong {
+  font-weight: 600;
+  color: #111827;
+}
+
+.dark .custom-prose strong {
+  color: #f3f4f6;
+}
